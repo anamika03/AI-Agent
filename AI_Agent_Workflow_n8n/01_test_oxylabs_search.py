@@ -10,21 +10,25 @@ Usage:
 import json
 import os
 import sys
+import ssl
 import urllib.error
 import urllib.request
+
 from pathlib import Path
+from dotenv import load_dotenv
+import certifi
 
 
-def load_dotenv() -> None:
-    """Minimal .env loader (no extra packages required)."""
-    for candidate in (Path.cwd() / ".env", Path(__file__).resolve().parent.parent / ".env"):
-        if candidate.exists():
-            for raw in candidate.read_text().splitlines():
-                line = raw.strip()
-                if line and not line.startswith("#") and "=" in line:
-                    k, v = line.split("=", 1)
-                    os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
-            break
+# def load_dotenv() -> None:
+#     """Minimal .env loader (no extra packages required)."""
+#     for candidate in (Path.cwd() / ".env", Path(__file__).resolve().parent.parent / ".env"):
+#         if candidate.exists():
+#             for raw in candidate.read_text().splitlines():
+#                 line = raw.strip()
+#                 if line and not line.startswith("#") and "=" in line:
+#                     k, v = line.split("=", 1)
+#                     os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+#             break
 
 
 def oxylabs_search(query: str, max_results: int = 5, location: str = "US") -> dict:
