@@ -18,21 +18,22 @@ import os
 from pathlib import Path
 import requests
 from openai import OpenAI
+from dotenv import load_dotenv
+
+# def load_dotenv() -> None:
+#     """Minimal .env loader (no extra packages required)."""
+#     for candidate in (Path.cwd() / ".env", Path(__file__).resolve().parent.parent / ".env"):
+#         if candidate.exists():
+#             for raw in candidate.read_text().splitlines():
+#                 line = raw.strip()
+#                 if line and not line.startswith("#") and "=" in line:
+#                     k, v = line.split("=", 1)
+#                     os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+#             break
 
 
-def load_dotenv() -> None:
-    """Minimal .env loader (no extra packages required)."""
-    for candidate in (Path.cwd() / ".env", Path(__file__).resolve().parent.parent / ".env"):
-        if candidate.exists():
-            for raw in candidate.read_text().splitlines():
-                line = raw.strip()
-                if line and not line.startswith("#") and "=" in line:
-                    k, v = line.split("=", 1)
-                    os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
-            break
 
-
-load_dotenv()
+load_dotenv(override=True)  # Load .env from current dir or parent dir, if present
 
 # ---------------------------------------------------------------------------
 # 1. Configuration & Clients
